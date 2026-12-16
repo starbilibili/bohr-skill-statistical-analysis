@@ -1,0 +1,70 @@
+{
+  "methods": {
+    "one_sample": [
+      "one_sample_t",
+      "one_sample_wilcoxon"
+    ],
+    "two_independent": [
+      "student_t",
+      "welch_t",
+      "mann_whitney_u"
+    ],
+    "paired_two": [
+      "paired_t",
+      "wilcoxon_signed_rank"
+    ],
+    "k_independent": [
+      "one_way_anova",
+      "welch_anova",
+      "kruskal_wallis"
+    ],
+    "k_repeated": [
+      "friedman"
+    ],
+    "correlation": [
+      "pearson_r",
+      "spearman_rho"
+    ],
+    "regression": [
+      "ols_regression"
+    ],
+    "contingency": [
+      "chi_square",
+      "fisher_exact"
+    ],
+    "descriptive_only": [
+      "descriptive_only"
+    ]
+  },
+  "checks": {
+    "normality": [
+      3,
+      5000
+    ],
+    "alpha": 0.05,
+    "min_expected": 5
+  },
+  "effect_ci": {
+    "t": "mean_diff",
+    "rank": "rank_biserial_r",
+    "anova": "eta_squared",
+    "kruskal": "epsilon_squared",
+    "friedman": "kendall_w",
+    "contingency": "cramers_v",
+    "correlation": "Fisher z",
+    "ols": "beta"
+  },
+  "charts": {
+    "paired": "paired_slope_and_diff_plot",
+    "normal": "boxplot_with_jitter_and_ci",
+    "skew": "boxplot_median_iqr_with_points",
+    "continuous": "scatter_with_fit_ci_and_residuals",
+    "categorical": "stacked_proportion_bar"
+  },
+  "corrections": [
+    "holm",
+    "fdr_bh",
+    "bonferroni",
+    "none_single_primary"
+  ]
+}

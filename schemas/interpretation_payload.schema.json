@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "hypothesis_id": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "practical_significance_note": {
+            "type": "string"
+          },
+          "non_causal_boundary_note": {
+            "type": "string"
+          },
+          "statistic": {
+            "type": "object"
+          },
+          "p_raw": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_adjusted": {
+            "type": "object"
+          },
+          "effect_size": {
+            "type": "object"
+          },
+          "ci": {
+            "type": "object"
+          },
+          "sample_sizes": {
+            "type": "object"
+          },
+          "missing_excluded_count": {
+            "type": "integer"
+          },
+          "duplicate_removed_count": {
+            "type": "integer"
+          },
+          "outlier_flagged_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hypothesis_id",
+          "interpretation",
+          "practical_significance_note",
+          "non_causal_boundary_note",
+          "statistic",
+          "p_raw",
+          "p_adjusted",
+          "effect_size",
+          "ci",
+          "sample_sizes",
+          "missing_excluded_count",
+          "duplicate_removed_count",
+          "outlier_flagged_count"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "category",
+          "anchor",
+          "quote",
+          "text"
+        ]
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contract_values": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {},
+      "required": []
+    },
+    "sensitivity_comparisons": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "interpretations",
+    "claims",
+    "uncertainty",
+    "unresolved_exceptions",
+    "contract_values",
+    "sensitivity_comparisons"
+  ]
+}

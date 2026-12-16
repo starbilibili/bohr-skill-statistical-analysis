@@ -1,0 +1,20 @@
+sample_id,arm,value,ion
+B1,A,0 ug/mL,Na
+B2,A,2 mg/L,Na
+B3,A,3 ug/mL,Na
+B4,A,4 mg/L,Na
+B5,A,5 ug/mL,Na
+B6,A,ND,Na
+B7,B,5 ug/mL,Na
+B8,B,6 mg/L,Na
+B9,B,7 ug/mL,Na
+B10,B,9 mg/L,Na
+B11,B,10 ug/mL,Na
+B12,B,<0.05,Na
+B13,C,9 ug/mL,Na
+B14,C,10 mg/L,Na
+B15,C,12 ug/mL,Na
+B16,C,13 mg/L,Na
+B17,C,99 ug/mL,Na
+B18,C,-999,Na
+B2,A,2 mg/L,Na

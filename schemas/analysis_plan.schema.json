@@ -1,0 +1,349 @@
+{
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "column_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "table_id": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "order_levels": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "table_id",
+          "column",
+          "role",
+          "scale",
+          "unit"
+        ]
+      }
+    },
+    "missing_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "flag"
+        ]
+      }
+    },
+    "unit_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "factor": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "factor"
+        ]
+      }
+    },
+    "dedup_policy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "hypothesis_id": {
+            "type": "string"
+          },
+          "table_id": {
+            "type": "string"
+          },
+          "design_type": {
+            "type": "string",
+            "enum": [
+              "two_independent",
+              "paired",
+              "paired_two",
+              "k_independent",
+              "k_repeated",
+              "contingency",
+              "regression",
+              "ols_regression",
+              "correlation",
+              "one_sample",
+              "descriptive_only"
+            ]
+          },
+          "endpoint_tier": {
+            "type": "string"
+          },
+          "multiplicity_family": {
+            "type": "string"
+          },
+          "outcome_col": {
+            "type": "string"
+          },
+          "group_col": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "planned_primary_method": {
+            "type": "string"
+          },
+          "routing_policy": {
+            "type": "string"
+          },
+          "multiplicity_correction": {
+            "type": "string"
+          },
+          "alpha": {
+            "type": "number"
+          },
+          "outlier_sensitivity": {
+            "type": "string"
+          },
+          "pairing_col": {
+            "type": "string"
+          },
+          "predictor_cols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "null_value": {
+            "type": "number"
+          },
+          "subset_groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_groups": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 2
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "group_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aggregation_policy": {
+            "enum": [
+              "mean",
+              null
+            ]
+          },
+          "assumption_checks": {
+            "type": "object",
+            "properties": {
+              "normality": {
+                "type": "boolean"
+              },
+              "homogeneity": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "normality"
+            ]
+          },
+          "sensitivity_nonparametric_counterpart": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hypothesis_id",
+          "table_id",
+          "design_type",
+          "endpoint_tier",
+          "multiplicity_family",
+          "outcome_col",
+          "direction",
+          "planned_primary_method",
+          "routing_policy",
+          "multiplicity_correction"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "design_type": {
+                  "enum": [
+                    "two_independent",
+                    "paired",
+                    "paired_two",
+                    "k_independent",
+                    "k_repeated",
+                    "contingency"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "group_col"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "design_type": {
+                  "enum": [
+                    "paired",
+                    "paired_two",
+                    "k_repeated"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "pairing_col"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "design_type": {
+                  "enum": [
+                    "regression",
+                    "ols_regression",
+                    "correlation"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "predictor_cols"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "multiplicity_families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "family_id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "family_id",
+          "method"
+        ]
+      }
+    },
+    "assumption_policy": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "normality": {
+          "type": "boolean"
+        },
+        "homogeneity": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "normality",
+        "homogeneity"
+      ]
+    },
+    "random_seed": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "column_mappings",
+    "missing_rules",
+    "unit_rules",
+    "dedup_policy",
+    "hypotheses",
+    "multiplicity_families",
+    "assumption_policy",
+    "random_seed"
+  ]
+}

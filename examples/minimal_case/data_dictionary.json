@@ -1,0 +1,86 @@
+{
+  "columns": [
+    {
+      "table_id": "T01",
+      "column": "id",
+      "role": "subject",
+      "scale": "id",
+      "unit": "1"
+    },
+    {
+      "table_id": "T01",
+      "column": "arm",
+      "role": "group",
+      "scale": "nominal",
+      "unit": "1"
+    },
+    {
+      "table_id": "T01",
+      "column": "response",
+      "role": "outcome",
+      "scale": "nominal",
+      "unit": "1"
+    },
+    {
+      "table_id": "T02",
+      "column": "sample_id",
+      "role": "subject",
+      "scale": "id",
+      "unit": "1"
+    },
+    {
+      "table_id": "T02",
+      "column": "arm",
+      "role": "group",
+      "scale": "nominal",
+      "unit": "1"
+    },
+    {
+      "table_id": "T02",
+      "column": "value",
+      "role": "outcome",
+      "scale": "continuous",
+      "unit": "mg/L",
+      "bounds": [
+        0,
+        30
+      ]
+    },
+    {
+      "table_id": "T02",
+      "column": "ion",
+      "role": "chemical_or_code",
+      "scale": "nominal",
+      "unit": "1"
+    },
+    {
+      "table_id": "T03",
+      "column": "subject_id",
+      "role": "subject",
+      "scale": "id",
+      "unit": "1"
+    },
+    {
+      "table_id": "T03",
+      "column": "visit",
+      "role": "group",
+      "scale": "nominal",
+      "unit": "1"
+    },
+    {
+      "table_id": "T03",
+      "column": "level",
+      "role": "outcome",
+      "scale": "continuous",
+      "unit": "mg/L"
+    }
+  ],
+  "missing": [
+    "ND",
+    "<0.05",
+    "-999"
+  ],
+  "LOD": "0.05 mg/L",
+  "ion": "Na 是钠元素代码",
+  "unit": "1 ug/mL = 1 mg/L"
+}

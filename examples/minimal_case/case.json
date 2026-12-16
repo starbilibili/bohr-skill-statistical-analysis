@@ -1,0 +1,73 @@
+{
+  "case_id": "synthetic-lab",
+  "sources": [
+    {
+      "name": "description"
+    }
+  ],
+  "assets": [
+    {
+      "name": "study"
+    }
+  ],
+  "rubric": [
+    {
+      "weight": 2
+    }
+  ],
+  "output_contract": {
+    "json_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "status": {
+          "enum": [
+            "partial",
+            "complete"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/label"
+        },
+        "stat_results": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "uncertainty": {
+          "type": "array"
+        },
+        "optional": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "case_id",
+        "status",
+        "summary",
+        "stat_results",
+        "sources",
+        "uncertainty"
+      ],
+      "$defs": {
+        "label": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

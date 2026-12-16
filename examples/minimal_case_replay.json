@@ -1,0 +1,258 @@
+{
+  "analysis_plan": {
+    "column_mappings": [
+      {
+        "table_id": "T01",
+        "column": "id",
+        "role": "subject",
+        "scale": "id",
+        "unit": "1"
+      },
+      {
+        "table_id": "T01",
+        "column": "arm",
+        "role": "group",
+        "scale": "nominal",
+        "unit": "1"
+      },
+      {
+        "table_id": "T01",
+        "column": "response",
+        "role": "outcome",
+        "scale": "nominal",
+        "unit": "1"
+      },
+      {
+        "table_id": "T02",
+        "column": "sample_id",
+        "role": "subject",
+        "scale": "id",
+        "unit": "1"
+      },
+      {
+        "table_id": "T02",
+        "column": "arm",
+        "role": "group",
+        "scale": "nominal",
+        "unit": "1"
+      },
+      {
+        "table_id": "T02",
+        "column": "value",
+        "role": "outcome",
+        "scale": "continuous",
+        "unit": "mg/L",
+        "bounds": [
+          0,
+          30
+        ]
+      },
+      {
+        "table_id": "T02",
+        "column": "ion",
+        "role": "chemical_or_code",
+        "scale": "nominal",
+        "unit": "1"
+      },
+      {
+        "table_id": "T03",
+        "column": "subject_id",
+        "role": "subject",
+        "scale": "id",
+        "unit": "1"
+      },
+      {
+        "table_id": "T03",
+        "column": "visit",
+        "role": "group",
+        "scale": "nominal",
+        "unit": "1"
+      },
+      {
+        "table_id": "T03",
+        "column": "level",
+        "role": "outcome",
+        "scale": "continuous",
+        "unit": "mg/L"
+      }
+    ],
+    "missing_rules": [
+      {
+        "state": "true_zero",
+        "flag": "MEASURED_ZERO"
+      },
+      {
+        "state": "not_detected",
+        "flag": "NOT_DETECTED"
+      },
+      {
+        "state": "below_lod_or_loq",
+        "flag": "BELOW_LOD"
+      },
+      {
+        "state": "entry_missing",
+        "flag": "MISSING_SENTINEL"
+      },
+      {
+        "state": "invalid_or_unparseable",
+        "flag": "INVALID_RAW_VALUE"
+      }
+    ],
+    "unit_rules": [
+      {
+        "from": "ug/mL",
+        "to": "mg/L",
+        "factor": "1"
+      }
+    ],
+    "dedup_policy": {
+      "T01": [
+        "id"
+      ],
+      "T02": [
+        "sample_id"
+      ],
+      "T03": [
+        "subject_id",
+        "visit"
+      ]
+    },
+    "hypotheses": [
+      {
+        "hypothesis_id": "H01",
+        "table_id": "T01",
+        "design_type": "contingency",
+        "endpoint_tier": "secondary",
+        "multiplicity_family": "family",
+        "outcome_col": "response",
+        "group_col": "arm",
+        "direction": "two_sided",
+        "planned_primary_method": "chi_square",
+        "routing_policy": "auto_route_by_assumptions",
+        "multiplicity_correction": "holm",
+        "alpha": 0.05,
+        "outlier_sensitivity": "both_with_and_without_outliers"
+      },
+      {
+        "hypothesis_id": "H02",
+        "table_id": "T02",
+        "design_type": "k_independent",
+        "endpoint_tier": "primary",
+        "multiplicity_family": "family",
+        "outcome_col": "value",
+        "group_col": "arm",
+        "direction": "two_sided",
+        "planned_primary_method": "one_way_anova",
+        "routing_policy": "auto_route_by_assumptions",
+        "multiplicity_correction": "holm",
+        "alpha": 0.05,
+        "outlier_sensitivity": "both_with_and_without_outliers"
+      },
+      {
+        "hypothesis_id": "H03",
+        "table_id": "T03",
+        "design_type": "paired_two",
+        "endpoint_tier": "secondary",
+        "multiplicity_family": "family",
+        "outcome_col": "level",
+        "group_col": "visit",
+        "pairing_col": "subject_id",
+        "group_order": [
+          "after",
+          "before"
+        ],
+        "direction": "two_sided",
+        "planned_primary_method": "paired_t",
+        "routing_policy": "auto_route_by_assumptions",
+        "multiplicity_correction": "holm",
+        "alpha": 0.05,
+        "outlier_sensitivity": "both_with_and_without_outliers"
+      }
+    ],
+    "multiplicity_families": [
+      {
+        "family_id": "family",
+        "method": "holm"
+      }
+    ],
+    "assumption_policy": {
+      "normality": true,
+      "homogeneity": true
+    },
+    "random_seed": 742
+  },
+  "interpretation_payload": {
+    "interpretations": [
+      {
+        "hypothesis_id": "H01",
+        "interpretation": "小格频数采用精确检验，应答比例差异存在抽样不确定性。",
+        "practical_significance_note": "未提供最小重要差异，需结合测量误差评估实际意义。",
+        "non_causal_boundary_note": "不能证明因果，也不能据此判定等效。"
+      },
+      {
+        "hypothesis_id": "H02",
+        "interpretation": "高值拉动均值，优先参照秩检验与剔除后的组间排序。",
+        "practical_significance_note": "未提供最小重要差异，需结合测量误差评估实际意义。",
+        "non_causal_boundary_note": "不能证明因果，也不能据此判定等效。"
+      },
+      {
+        "hypothesis_id": "H03",
+        "interpretation": "按受试者对齐，用随访减基线衡量变化。",
+        "practical_significance_note": "未提供最小重要差异，需结合测量误差评估实际意义。",
+        "non_causal_boundary_note": "不能证明因果，也不能据此判定等效。"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "C01",
+        "category": "data_cleaning_and_units",
+        "anchor": "PROTOCOL",
+        "quote": "按样品去重，统一浓度单位",
+        "text": "Na 是元素代码，未检出不作零。"
+      },
+      {
+        "claim_id": "C02",
+        "category": "assumption_diagnostics",
+        "anchor": "PROTOCOL",
+        "quote": "先检查正态性和方差齐性",
+        "text": "按组或配对差值检查分布。"
+      },
+      {
+        "claim_id": "C03",
+        "category": "hypothesis_testing",
+        "anchor": "PROTOCOL",
+        "quote": "比较组间浓度、随访变化与分类应答",
+        "text": "独立多组使用总体检验，配对按人对齐。"
+      },
+      {
+        "claim_id": "C04",
+        "category": "effect_size_and_ci",
+        "anchor": "PROTOCOL",
+        "quote": "同时报告效应和置信区间",
+        "text": "区间反映估计精度。"
+      },
+      {
+        "claim_id": "C05",
+        "category": "sensitivity_and_multiplicity",
+        "anchor": "PROTOCOL",
+        "quote": "调整同族检验并复算异常敏感性",
+        "text": "同族采用 Holm，异常值保留与剔除分别复算。"
+      },
+      {
+        "claim_id": "C06",
+        "category": "interpretation_and_boundaries",
+        "anchor": "PROTOCOL",
+        "quote": "观察性比较不支持因果推断",
+        "text": "关联不能证明因果。"
+      }
+    ],
+    "uncertainty": [
+      "检出限以下的真实浓度未知。"
+    ],
+    "unresolved_exceptions": [
+      "需核对越界测量原始记录。"
+    ],
+    "contract_values": {}
+  },
+  "draft": "本报告以组间浓度为主终点，随访和应答为次要终点。"
+}

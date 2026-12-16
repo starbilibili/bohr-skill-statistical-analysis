@@ -1,0 +1,171 @@
+{
+  "states": {
+    "true_zero": "MEASURED_ZERO",
+    "not_detected": "NOT_DETECTED",
+    "below_lod_or_loq": "BELOW_LOD",
+    "entry_missing": "MISSING_SENTINEL",
+    "invalid_or_unparseable": "INVALID_RAW_VALUE"
+  },
+  "missing": [
+    "",
+    "NA",
+    "N/A",
+    "NaN",
+    "NAN",
+    "NR",
+    "null",
+    "NULL",
+    "none",
+    "na",
+    "n/a",
+    "-999",
+    "-9999"
+  ],
+  "nd": [
+    "ND",
+    "N.D."
+  ],
+  "below": [
+    "BDL",
+    "BLQ",
+    "<LOD",
+    "<LOQ"
+  ],
+  "elements": [
+    "Na",
+    "Fe",
+    "Ca",
+    "K",
+    "Mg",
+    "Al",
+    "Mn",
+    "Cu",
+    "Zn"
+  ],
+  "units": {
+    "mg/L": [
+      "concentration",
+      "1"
+    ],
+    "ug/mL": [
+      "concentration",
+      "1"
+    ],
+    "ug/L": [
+      "concentration",
+      "0.001"
+    ],
+    "ppb": [
+      "concentration",
+      "0.001"
+    ],
+    "mg": [
+      "mass",
+      "1"
+    ],
+    "ug": [
+      "mass",
+      "0.001"
+    ],
+    "g": [
+      "mass",
+      "1000"
+    ],
+    "degC": [
+      "temperature",
+      "1"
+    ],
+    "kg": [
+      "mass",
+      "1000000"
+    ],
+    "L": [
+      "volume",
+      "1"
+    ],
+    "mL": [
+      "volume",
+      "0.001"
+    ],
+    "uL": [
+      "volume",
+      "0.000001"
+    ],
+    "m": [
+      "length",
+      "1"
+    ],
+    "cm": [
+      "length",
+      "0.01"
+    ],
+    "mm": [
+      "length",
+      "0.001"
+    ],
+    "mol/L": [
+      "molarity",
+      "1"
+    ],
+    "mmol/L": [
+      "molarity",
+      "0.001"
+    ],
+    "umol/L": [
+      "molarity",
+      "0.000001"
+    ],
+    "Pa": [
+      "pressure",
+      "1"
+    ],
+    "kPa": [
+      "pressure",
+      "1000"
+    ],
+    "MPa": [
+      "pressure",
+      "1000000"
+    ],
+    "s": [
+      "time",
+      "1"
+    ],
+    "min": [
+      "time",
+      "60"
+    ],
+    "h": [
+      "time",
+      "3600"
+    ]
+  },
+  "skip": [
+    "rubric",
+    "criteria",
+    "weights",
+    "output_contract",
+    "examples",
+    "schema",
+    "gold",
+    "scoring",
+    "sources",
+    "files",
+    "assets"
+  ],
+  "blocking": [
+    "empty_table",
+    "unreadable",
+    "query_failed",
+    "UNKNOWN_UNIT"
+  ],
+  "advisory": [
+    "decoded_as",
+    "partial_glyph_loss",
+    "sqlite_text_numeric_mix",
+    "noise_asset"
+  ],
+  "whitelist": "(?<![a-z0-9_])(?:[tahcibsrg]\\d+|utf-?(?:8|16)|gb18030|cp1252|iso-8601|sha-256|co2|pm2\\.?5|h2o|fe2\\+?|o3|no2|so2|(?:95|99)%\\s*ci|v\\d+(?:\\.\\d+)+|\\d{4}-\\d\\d-\\d\\d)(?![a-z0-9_])",
+  "overclaim": "证明.{0,8}(?:有效|因果|相同|无差异|等效)|证明两组无差别|完全无差异|存在因果关系|可推断因果|导致|完全相同|证实.{0,6}(?:因果|有效)|确立因果|必然|百分之百|95\\s*%\\s*的?个体|\\bproves?\\b|\\bcauses?\\b|establish(?:es)? causal|definitely effective|identical|equivalent|95% of individuals",
+  "negation": "(?:不能|不代表|未|无法|并非|不能据此|不等于|不足以|不意味着|没有|cannot|does not|do not|not|never)\\s*(?:证明|证实|推断|establish|prove)?\\s*(?:\\w{0,5})?$"
+}
